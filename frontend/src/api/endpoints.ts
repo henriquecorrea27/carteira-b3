@@ -19,6 +19,7 @@ import type {
   PortfolioSummary,
   Position,
   PriceBar,
+  RelatedTicker,
   ReportDispatch,
   ReportPreview,
   WatchItem,
@@ -95,7 +96,13 @@ function toPosition(p: W.Position): Position {
   };
 }
 
-const SOURCE_LABEL: Record<string, string> = { prices: "Cotações", ibov: "Ibovespa", cdi: "CDI" };
+const SOURCE_LABEL: Record<string, string> = {
+  prices: "Cotações",
+  ibov: "Ibovespa",
+  cdi: "CDI",
+  cvm: "Dados da CVM",
+  b3_funds: "Fundos e BDRs da B3",
+};
 
 function toWarnings(statuses: W.DataSourceStatus[]): SourceWarning[] {
   return statuses
@@ -437,6 +444,10 @@ export const api = {
       : http
           .get<W.Asset[]>("/assets/search", { q })
           .then((as) => as.map((a) => ({ ticker: a.ticker, name: a.name ?? a.ticker, asset_class: a.asset_class }))),
+  getRelatedTickers: (ticker: string): Promise<RelatedTicker[]> =>
+    USE_MOCKS
+      ? mock((s) => s.relatedTickers(ticker))
+      : http.get<RelatedTicker[]>(`/assets/${encodeURIComponent(ticker)}/related`),
   getAnalysis: (ticker: string): Promise<AssetAnalysis> =>
     USE_MOCKS ? mock((s) => s.analysis(ticker)) : getAnalysis(ticker),
   getPriceBars: (ticker: string): Promise<PriceBar[]> =>

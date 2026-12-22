@@ -1,0 +1,31 @@
+{
+ "page": {
+  "pageNumber": 1,
+  "pageSize": 3,
+  "totalRecords": 138,
+  "totalPages": 46
+ },
+ "results": [
+  {
+   "id": 9253,
+   "typeName": null,
+   "acronym": "BMMT",
+   "fundName": "B- INDEX MORNINGSTAR BRASIL MOMENTO FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "tradingName": "B INDEX MOME"
+  },
+  {
+   "id": 8038,
+   "typeName": null,
+   "acronym": "AGRI",
+   "fundName": "BB ETF IAGRO-FFS B3 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
+   "tradingName": "BB ETF IAGRO"
+  },
+  {
+   "id": 3665,
+   "typeName": null,
+   "acronym": "BBOV",
+   "fundName": "BB ETF IBOVESPA FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
+   "tradingName": "BB ETF IBOV"
+  }
+ ]
+}

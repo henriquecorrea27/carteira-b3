@@ -53,7 +53,8 @@ A especificação completa está em [`CLAUDE.md`](CLAUDE.md).
    ```
    cd backend && uv run python -m app.jobs.update_prices
    cd backend && uv run python -m app.jobs.sync_corporate_events   # proventos e eventos da B3
-   cd backend && uv run python -m app.jobs.ingest_cvm              # dados da CVM (~1 min; mensal)
+   cd backend && uv run python -m app.jobs.ingest_cvm              # dados da CVM + mapa de fundos/BDRs da B3 (mensal;
+                                                                   # a 1ª vez leva ~2 min a mais por carteira)
    cd backend && uv run python -m app.jobs.daily_analysis          # regras para as ações da carteira
    ```
    Abrir http://localhost:5180.
@@ -90,7 +91,7 @@ A especificação completa está em [`CLAUDE.md`](CLAUDE.md).
 ```
 powershell -ExecutionPolicy Bypass -File scripts\install_shortcuts.ps1
 ```
-Cria na Área de Trabalho **Carteira B3** (compila a interface se mudou, sobe o backend em segundo plano e abre
+Cria na Área de Trabalho e no Menu Iniciar (aparece na pesquisa do Windows) **Carteira B3** (compila a interface se mudou, sobe o backend em segundo plano e abre
 http://127.0.0.1:8000) e **Parar Carteira B3**. Nesse modo o próprio backend serve a interface compilada
 (`frontend/dist`), um processo só. Logs em `backend/data/logs/`.
 
@@ -142,6 +143,9 @@ financeiro, utility e cíclico), indicador inválido vale zero (ex.: P/L com pre
 eliminatórios E1, E2, E3 e E5 (lucro, patrimônio, dívida e recuperação judicial/falência; a liquidez diária só é exibida) e nota final 0,6 × Qualidade + 0,4 × Preço.
 A nota de Preço é 75% fundamentos e 25% análise gráfica: distância do preço até a MM200 diária (10% abaixo = 100,
 na média = 50, 10% acima = 0). A tela de Análise mostra a MM200 no gráfico e a conta passo a passo.
+
+Qualquer ativo pode ser pesquisado pela barra do topo (atalho `/` ou Ctrl+K), em qualquer tela. Na Análise, as outras
+classes da mesma empresa (ex.: BRAP3 ↔ BRAP4) aparecem como atalhos ao lado do ticker.
 
 A tela de Análise segue o estilo do Investidor10: primeiro a análise por regras; depois o painel com todos os
 indicadores por tema, cotação de até 5 anos, gráficos anuais (receita e lucro, ROE e margens, proventos por ação e DY)

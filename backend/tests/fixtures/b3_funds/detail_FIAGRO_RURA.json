@@ -1,0 +1,32 @@
+{
+ "idFNET": 7012,
+ "typeFNET": "FIAGRO",
+ "type": 11,
+ "typeName": "FIAGRO",
+ "acronym": "RURA",
+ "tradingName": "FIAGRO RURA",
+ "tradingCode": "RURA11",
+ "tradingCodeOthers": null,
+ "cnpj": "42479593000160",
+ "classification": null,
+ "webSite": "www.intrag.com.br",
+ "fundAddress": "AV. BRIG. FARIA LIMA, 3500 - 4º ANDAR, SP, SÃO PAULO, ITAIM BIBI - CEP: 4538132",
+ "fundPhoneNumberDDD": "11 ",
+ "fundPhoneNumber": "00000000",
+ "fundPhoneNumberFax": null,
+ "positionManager": "INTRAG DTVM LTDA.",
+ "managerName": "NOME DO DIRETOR",
+ "fundName": "ITAÚ ASSET RURAL FIAGRO RESPONSABILIDADE LIMITADA",
+ "quotaCount": "160.099.509",
+ "quotaDateApproved": "12/06/2023",
+ "segment": "Bolsa",
+ "shareHolder": {
+  "shareHolderName": "ITAU CORRETORA ACOES",
+  "shareHolderAddress": "RUA BOA VISTA 176 - 1.SUBSOLO - CEP: 1013001    - SÃO PAULO - SP",
+  "shareHolderPhoneNumberDDD": "",
+  "shareHolderPhoneNumber": "0000000000",
+  "shareHolderFaxNumber": "1013001",
+  "shareHolderEmail": "contato@example.com"
+ },
+ "classes": null
+}

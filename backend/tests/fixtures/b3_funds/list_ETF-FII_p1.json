@@ -1,0 +1,24 @@
+{
+ "page": {
+  "pageNumber": 1,
+  "pageSize": 20,
+  "totalRecords": 2,
+  "totalPages": 1
+ },
+ "results": [
+  {
+   "id": 19423,
+   "typeName": null,
+   "acronym": "HERT",
+   "fundName": "HEDGE BRASIL EQUITY REITS FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
+   "tradingName": "ETF HEQREITS"
+  },
+  {
+   "id": 3822,
+   "typeName": null,
+   "acronym": "XFIX",
+   "fundName": "TREND ETF IFIX-L  CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "tradingName": "TREND IFIX-L"
+  }
+ ]
+}

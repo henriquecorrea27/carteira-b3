@@ -1,0 +1,31 @@
+{
+ "page": {
+  "pageNumber": 1,
+  "pageSize": 3,
+  "totalRecords": 39,
+  "totalPages": 13
+ },
+ "results": [
+  {
+   "id": 27,
+   "typeName": "FI-INFRA",
+   "acronym": "BODB",
+   "fundName": "BOCAINA INFRA - FDO INV COTAS FDO INV INFRA RF CP",
+   "tradingName": "FIC FI BCNA"
+  },
+  {
+   "id": 27,
+   "typeName": "FI-INFRA",
+   "acronym": "BODI",
+   "fundName": "BOCAINA INFRA CDI FIC FI INFRA RF",
+   "tradingName": "FIC FI BODI"
+  },
+  {
+   "id": 27,
+   "typeName": "FI-INFRA",
+   "acronym": "BINC",
+   "fundName": "BRADESCO FIC DE FI FIN RF INV IE CDI RF CP RES LIM",
+   "tradingName": "FI BRAD BINC"
+  }
+ ]
+}

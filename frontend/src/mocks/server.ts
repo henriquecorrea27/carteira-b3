@@ -1,6 +1,7 @@
 /** In-memory mock backend so every screen is interactive before the API exists. */
 import type {
   ImportResult,
+  RelatedTicker,
   Transaction,
   TransactionFilters,
   TransactionInput,
@@ -165,6 +166,17 @@ export const mockServer = {
       throw new ApiError(404, `Não encontramos ${ticker.toUpperCase()} na B3.`);
     }
     return wait(result);
+  },
+
+  relatedTickers: (ticker: string) => {
+    const t = ticker.toUpperCase();
+    const shareClass = (x: string) => (x.endsWith("11") ? "UNIT" : x.endsWith("3") ? "ON" : "PN") as RelatedTicker["share_class"];
+    return wait(
+      SEARCH_UNIVERSE.filter((a) => a.asset_class === "STOCK" && a.ticker !== t && a.ticker.slice(0, 4) === t.slice(0, 4)).map((a) => ({
+        ticker: a.ticker,
+        share_class: shareClass(a.ticker),
+      })),
+    );
   },
 
   priceBars: (ticker: string) => wait(buildPriceBars(ticker.toUpperCase())),

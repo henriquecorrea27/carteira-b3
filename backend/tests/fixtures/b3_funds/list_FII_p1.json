@@ -1,0 +1,31 @@
+{
+ "page": {
+  "pageNumber": 1,
+  "pageSize": 3,
+  "totalRecords": 531,
+  "totalPages": 177
+ },
+ "results": [
+  {
+   "id": 23336,
+   "typeName": null,
+   "acronym": "ADSH",
+   "fundName": "AD SHOPPING FUNDO DE INVESTIMENTO IMOBILIÁRIO RESPONSABILIDADE LIMITADA",
+   "tradingName": "FII ADSH"
+  },
+  {
+   "id": 3784,
+   "typeName": null,
+   "acronym": "AFHI",
+   "fundName": "AF INVEST CRI FUNDO DE INVESTIMENTO IMOBILIÁRIO RECEBÍVEIS IMOBILIÁRIOS RESPONSABILIDADE LIMITADA",
+   "tradingName": "FII AFHI CRI"
+  },
+  {
+   "id": 19003,
+   "typeName": null,
+   "acronym": "AFHF",
+   "fundName": "AF INVEST REAL ESTATE MULTIESTRATÉGIA FUNDO DE INVESTIMENTO IMOBILIÁRIO - RESPONSABILIDADE LIMITADA",
+   "tradingName": "FII AFHF"
+  }
+ ]
+}

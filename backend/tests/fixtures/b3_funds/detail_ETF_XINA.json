@@ -1,0 +1,32 @@
+{
+ "idFNET": 5555,
+ "typeFNET": "ETF",
+ "type": 3,
+ "typeName": "ETF",
+ "acronym": "XINA",
+ "tradingName": "XPETFCHINA",
+ "tradingCode": "XINA11",
+ "tradingCodeOthers": "XINA11T",
+ "cnpj": "38542870000165",
+ "classification": null,
+ "webSite": "",
+ "fundAddress": "AV PRES JUSC KUBITSCHEK 1909 - 9º - 11º ANDS, SP, SÃO PAULO, VILA NOVA CONCEIÇÃO - CEP: 4543907",
+ "fundPhoneNumberDDD": "11 ",
+ "fundPhoneNumber": "00000000",
+ "fundPhoneNumberFax": null,
+ "positionManager": "BANCO BNP PARIBAS BRASIL S/A",
+ "managerName": "NOME DO DIRETOR",
+ "fundName": "TREND ETF BLOOMBERG CHINA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA INVESTIMENTO NO EXTERIOR",
+ "quotaCount": "5.000.000",
+ "quotaDateApproved": "26/12/2024",
+ "segment": "Bolsa",
+ "shareHolder": {
+  "shareHolderName": "BANCO BNP PARIBAS BRASIL",
+  "shareHolderAddress": "AV PRES JUSCELINO KUBITSCHEK, 510 - 10 AO 14 - CEP: 4543906    - SÃO PAULO - SP",
+  "shareHolderPhoneNumberDDD": "",
+  "shareHolderPhoneNumber": "0000000000",
+  "shareHolderFaxNumber": "4543906",
+  "shareHolderEmail": "contato@example.com"
+ },
+ "classes": null
+}

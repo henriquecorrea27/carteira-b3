@@ -1,0 +1,32 @@
+{
+ "idFNET": 305,
+ "typeFNET": "Fundo Imobiliário",
+ "type": 1,
+ "typeName": "FII",
+ "acronym": "HGLG",
+ "tradingName": "FII HGLG PAX",
+ "tradingCode": "HGLG11",
+ "tradingCodeOthers": "HGLG11T, HGLG13",
+ "cnpj": "11728688000147",
+ "classification": "Fundo Imobiliário / Multicategoria",
+ "webSite": "https://www.bancogenial.com/",
+ "fundAddress": "PRAIA DE BOTAFOGO, Nº 228 - 9º ANDAR - SALA 907, RJ, RIO DE JANEIRO, BOTAFOGO - CEP: 22250906",
+ "fundPhoneNumberDDD": "21 ",
+ "fundPhoneNumber": "00000000",
+ "fundPhoneNumberFax": null,
+ "positionManager": "GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A.",
+ "managerName": "NOME DO DIRETOR",
+ "fundName": "PÁTRIA LOG - FUNDO DE INVESTIMENTO IMOBILIÁRIO - RESPONSABILIDADE LIMITADA",
+ "quotaCount": "45.601.745",
+ "quotaDateApproved": "11/08/2026",
+ "segment": "Bolsa",
+ "shareHolder": {
+  "shareHolderName": "GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIAR",
+  "shareHolderAddress": "PR BOTAFOGO 228  - CEP: 22250040   - RIO DE JANEIRO - RJ",
+  "shareHolderPhoneNumberDDD": "",
+  "shareHolderPhoneNumber": "0000000000",
+  "shareHolderFaxNumber": "1132068392",
+  "shareHolderEmail": "contato@example.com"
+ },
+ "classes": null
+}

@@ -1,9 +1,10 @@
-import { NavLink, Outlet } from "react-router-dom";
-import { Eye, EyeOff, Monitor, Moon, RefreshCw, Sun } from "lucide-react";
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { Eye, EyeOff, Monitor, Moon, RefreshCw, Search, Sun } from "lucide-react";
 import { toast } from "sonner";
 import { useRefreshPrices, useSummary } from "@/api/hooks";
 import { USE_MOCKS } from "@/api/endpoints";
 import { ReportDialog } from "@/features/relatorio/ReportDialog";
+import { AssetSearch } from "@/components/AssetSearch";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -89,16 +90,18 @@ function RefreshPrices() {
           : toast.success(`Preços atualizados para ${r.updated} ativos.`),
       onError: (e) => toast.error(e.message),
     });
+  const asOf = summary.data?.prices_as_of;
   return (
     <div className="flex items-center gap-3">
-      {summary.data?.prices_as_of && (
-        <span className="hidden text-sm text-muted min-[1320px]:inline">
-          Cotações de {formatDateTimeShort(summary.data.prices_as_of)}
-        </span>
-      )}
-      <Button size="sm" onClick={onClick} disabled={refresh.isPending}>
+      <Button
+        size="sm"
+        onClick={onClick}
+        disabled={refresh.isPending}
+        aria-label="Atualizar preços"
+        title={asOf ? `Atualizar preços (cotações de ${formatDateTimeShort(asOf)})` : "Atualizar preços"}
+      >
         <RefreshCw className={cn(refresh.isPending && "animate-spin")} />
-        <span className="hidden sm:inline">{refresh.isPending ? "Atualizando…" : "Atualizar preços"}</span>
+        <span className="hidden min-[1440px]:inline">{refresh.isPending ? "Atualizando…" : "Atualizar preços"}</span>
       </Button>
     </div>
   );
@@ -149,6 +152,14 @@ export function AppShell() {
                 Dados de demonstração
               </span>
             )}
+            <div className="mr-1 hidden w-48 lg:block xl:w-56">
+              <AssetSearch variant="header" />
+            </div>
+            <Button asChild variant="ghost" size="icon" className="lg:hidden" aria-label="Pesquisar ativo">
+              <Link to="/analise">
+                <Search />
+              </Link>
+            </Button>
             <RefreshPrices />
             <PrivacyToggle />
             {active?.discord !== false && <ReportDialog />}

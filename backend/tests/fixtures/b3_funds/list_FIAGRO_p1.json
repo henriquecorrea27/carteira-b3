@@ -1,0 +1,31 @@
+{
+ "page": {
+  "pageNumber": 1,
+  "pageSize": 3,
+  "totalRecords": 51,
+  "totalPages": 17
+ },
+ "results": [
+  {
+   "id": 22575,
+   "typeName": null,
+   "acronym": "AGBI",
+   "fundName": "AGBI TIVIO REGENAG FARMLAND FUND IV FI NAS CADEIAS PRODUTIVAS AGROINDUSTRIAIS INVEST SUSTENTÁVEL",
+   "tradingName": "FIAGRO AGBI"
+  },
+  {
+   "id": 10972,
+   "typeName": null,
+   "acronym": "AAGR",
+   "fundName": "ASSET BANK AGRONEGÓCIOS FIAGRO - DIREITOS CREDITÓRIOS - RESPONSABILIDADE LIMITADA",
+   "tradingName": "FIAGRO AAGR"
+  },
+  {
+   "id": 8620,
+   "typeName": null,
+   "acronym": "AAZQ",
+   "fundName": "AZ QUEST SOLE FUNDO DE INVESTIMENTO NAS CADEIAS PRODUTIVAS DO AGRONEGÓCIO - FIAGRO - IMOBILIÁRIO",
+   "tradingName": "FIAGRO AAZQ"
+  }
+ ]
+}

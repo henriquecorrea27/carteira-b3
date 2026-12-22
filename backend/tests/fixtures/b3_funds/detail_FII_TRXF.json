@@ -1,0 +1,32 @@
+{
+ "idFNET": 841,
+ "typeFNET": "Fundo Imobiliário",
+ "type": 1,
+ "typeName": "FII",
+ "acronym": "TRXF",
+ "tradingName": "FII TRX REAL",
+ "tradingCode": "TRXF11",
+ "tradingCodeOthers": "TRXF11T",
+ "cnpj": "28548288000152",
+ "classification": "Fundo Imobiliário / Multicategoria",
+ "webSite": "www.apexgroup.com/apex-brazil/",
+ "fundAddress": "Avenida Doutora Ruth Cardoso, 8501 - PAV 1, CONJ 1, SP, SÃO PAULO, Pinheiros - CEP: 5425070",
+ "fundPhoneNumberDDD": "11 ",
+ "fundPhoneNumber": "00000000",
+ "fundPhoneNumberFax": null,
+ "positionManager": "APEX GROUP DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.",
+ "managerName": "NOME DO DIRETOR",
+ "fundName": "TRX REAL ESTATE FUNDO DE INVESTIMENTO IMOBILIÁRIO RESPONSABILIDADE LIMITADA",
+ "quotaCount": "95.915.096",
+ "quotaDateApproved": "10/08/2026",
+ "segment": "Bolsa",
+ "shareHolder": {
+  "shareHolderName": "APEX GROUP DTVM S.A",
+  "shareHolderAddress": "R IGUATEMI, 151 - 19.ANDAR - CEP: 1451011    - SAO PAULO - SP",
+  "shareHolderPhoneNumberDDD": "",
+  "shareHolderPhoneNumber": "0000000000",
+  "shareHolderFaxNumber": "55113133035",
+  "shareHolderEmail": "contato@example.com"
+ },
+ "classes": null
+}

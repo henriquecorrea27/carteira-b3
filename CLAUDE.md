@@ -43,6 +43,7 @@ Usuário único (o dono). Sem login, sem multi-tenant, sem deploy em nuvem. **Cu
     /importers      # b3_trades, b3_movements (cada um isolado)
     /market_data    # adapters: yfinance, bcb (CDI)
     /fundamentals   # ingestão CVM + cálculo de indicadores
+    /funds          # mapa dos fundos listados (FII, FIAGRO, ETF…) e BDRs da B3 + informes mensais da CVM
     /rules          # motor de regras + scoring
     /notifications  # discord
     /jobs           # tarefas agendadas (cada uma executável via CLI)
@@ -72,7 +73,7 @@ cd backend && uv run python -m app.jobs.setup_profiles         # cria/migra os b
 # Todos os jobs rodam para todas as carteiras; --profile <id> limita a uma.
 powershell -ExecutionPolicy Bypass -File scripts\register_tasks.ps1  # agenda os jobs no Windows (-Remove desfaz)
 cd frontend && npm run dev                         # UI em http://localhost:5180 (proxy /api → :8000)
-# Uso diário: atalhos "Carteira B3" / "Parar Carteira B3" (scripts/install_shortcuts.ps1). O backend serve o
+# Uso diário: atalhos "Carteira B3" / "Parar Carteira B3" na Área de Trabalho e no Menu Iniciar (scripts/install_shortcuts.ps1). O backend serve o
 # frontend compilado (frontend/dist) em http://127.0.0.1:8000; start_app.ps1 recompila se o código mudou.
 ```
 
@@ -89,10 +90,12 @@ cd frontend && npm run dev                         # UI em http://localhost:5180
 - Idioma da UI: **português**; moeda R$ e números no padrão brasileiro (`1.234,56`, `12,5%`), datas `dd/mm/aaaa`.
 - **Tema claro e escuro**, com alternância pelo usuário (padrão: seguir o sistema).
 - Navegação por **abas no topo** (Carteira, Proventos, Operações, Análise, Observação, Importar).
+- **Pesquisa de ativo na barra do topo** (qualquer tela; atalho `/` ou Ctrl+K) abre a Análise do ativo
+  (`components/AssetSearch.tsx`, a mesma busca da página inicial da Análise). Pedido do usuário em 04/12/2026.
 - Referência funcional: Investidor10 (prints enviados pelo usuário); visual **mais moderno e minimalista**.
 
 ### Carteiras (perfis) — pedido do usuário em 14/10/2026
-Mais de uma carteira no mesmo computador (a do usuário e a de um familiar), **totalmente separadas**
+Mais de uma carteira no mesmo computador, **totalmente separadas**
 (`app/core/profiles.py`). Ainda é usuário único: só o dono usa, neste computador.
 - `PROFILES=eu:Eu,familiar:Familiar` no `.env` (vazio = uma carteira só, como antes). **Cada carteira tem o próprio banco**:
   a primeira usa `DATABASE_URL`; as outras, o mesmo servidor com o nome + `_id` (`carteira_familiar`). Nada é
@@ -108,7 +111,7 @@ Mais de uma carteira no mesmo computador (a do usuário e a de um familiar), **t
 - UI: seletor ao lado do logo (só com mais de uma carteira), guardado no navegador; trocar cancela e limpa o cache
   do TanStack Query e remonta as telas. As outras carteiras têm uma faixa colorida no topo; Importar mostra
   "Importando para <nome>"; carteira sem operações mostra o convite para importar ou lançar.
-- **Discord só na primeira carteira** (decisão do usuário: o familiar não precisa por enquanto). As outras não têm
+- **Discord só na primeira carteira** (decisão do usuário). As outras não têm
   botão de relatório nem aviso da lista de observação; o job das 19h só as atualiza (cotações → proventos →
   análise), uma vez por dia útil depois do horário do relatório (`notifications.service.refresh_due`).
 
@@ -124,7 +127,17 @@ Mais de uma carteira no mesmo computador (a do usuário e a de um familiar), **t
 - O motor de carteira (`/portfolio`) é a parte mais crítica: **toda regra de cálculo tem teste com caso numérico fechado** antes de ir para a UI.
 - **Nunca adivinhar o layout de arquivos ou de respostas de APIs não documentadas** (exportações B3, endpoints de proventos). Construir parsers a partir de exemplos reais; se não houver, buscar/pedir o exemplo antes de codar.
 - **Privacidade dos dados do usuário:** arquivos reais enviados pelo usuário (extratos B3 etc., de qualquer carteira) **nunca são commitados** e são **apagados após o uso**. As fixtures em `/tests/fixtures` são **sintéticas**: mesmo layout (colunas, tipos, formatos) do arquivo real, com valores fictícios. Respostas de APIs públicas (B3, CVM) podem ser salvas como fixture.
-- Repositório GitHub **público**. Antes de cada commit, conferir que nada pessoal entra (`.env`, extratos, dumps do banco, dados da carteira).
+- **O repositório no GitHub é PÚBLICO (portfólio). Antes de TODO commit, sem exceção, verificar se há informação
+  sensível** (instrução do usuário em 22/12/2026) em tudo que vai entrar: diff, arquivos novos, fixtures (inclusive
+  dentro de `.zip`/`.xlsx`), documentação e a própria mensagem do commit. Achou algo → remover antes de commitar.
+  Conferir no mínimo:
+  - segredos: nenhum valor do `.env` (senhas, URLs do banco e do webhook), tokens ou chaves;
+  - dados das carteiras (de qualquer pessoa): posições, quantidades, preços, operações, valores, corretoras, contas.
+    Comparar as fixtures com o livro real do banco: nenhuma linha pode repetir uma operação verdadeira;
+  - dados pessoais: CPF, e-mail, telefone, nomes, caminhos `C:\Users\...`; também de terceiros (as respostas da B3
+    trazem nome e e-mail de diretores dos fundos → trocar por fictícios);
+  - autor do commit: e-mail `noreply` do GitHub (`git config user.email` deste repositório), nunca o pessoal.
+- Anotações com dados reais das carteiras ficam só em `_private/` (ignorado pelo git), nunca no CLAUDE.md ou README.
 - Falha de fonte externa **nunca derruba o app**: registrar, mostrar aviso na UI e seguir com o último dado em cache.
 
 ---
@@ -210,7 +223,7 @@ A carteira é **derivada do livro de operações** (`transactions`). Posição, 
   durante o pregão guarda um preço intradiário e precisa ser trocada pelo fechamento.
 - Histórico diário desde a primeira operação, para evolução do patrimônio e TWR.
 - Posição encerrada só é buscada até o histórico cobrir a data em que foi zerada (depois não muda mais).
-- Desempenho (carteira com ~200 ativos no histórico): buscas externas em paralelo (`app/core/parallel.py`, só a rede
+- Desempenho (carteira com muitos ativos no histórico): buscas externas em paralelo (`app/core/parallel.py`, só a rede
   roda nas threads; o banco fica na thread do chamador), cotações gravadas em lote (`market_data.service.store_bars`)
   e a análise da carteira pré-busca em paralelo o histórico de 6 anos de cada ação (`rules.service.prefetch`).
   Desdobramentos vêm da coluna "Stock Splits" da própria consulta quando a janela chega a hoje (uma requisição a
@@ -329,6 +342,27 @@ A carteira é **derivada do livro de operações** (`transactions`). Posição, 
 | PL / ativo total | PL / ativo total do último balanço (bancos) |
 | Múltiplos normalizados | P/L sobre o lucro médio de 5a; EV/EBIT sobre o EBIT médio de 5a; Dív. líq./EBITDA médio de 5a (cíclicas) |
 
+### 4.3 Fundos listados e BDRs — mapeamento (04/12/2026, `app/funds/`)
+Base para as regras de FIIs, ETFs e BDRs (seção 10). Formatos reais em `backend/tests/fixtures/b3_funds/README.md`
+e `backend/tests/fixtures/cvm_funds/README.md`. Roda no job mensal `ingest_cvm` (e no botão de ingestão), depois das ações.
+- **B3, lista de fundos por tipo** (`GetListFunds`): FII, FIAGRO, FIAGRO-FII, FIAGRO-FIP, FI-INFRA, FIP, FIDC, ETF,
+  ETF-RF, ETF-FII, ETF-CRIPTO (a página não lista os tipos; achados um a um). Tabela `listed_funds` (tipo + raiz).
+- **Detalhe de cada fundo** (`GetDetailFund`): ticker oficial e CNPJ. Buscado uma vez e de novo a cada 180 dias
+  (~900 chamadas na primeira vez, 4 em paralelo; ~2 min).
+- **A B3 falha em silêncio**: lista com zero registros, página do meio vazia, detalhe `{}` — tudo funciona na tentativa
+  seguinte. Toda resposta vazia é repetida (3×); a lista só vale com `totalRecords` linhas; tipo pequeno vazio não é
+  erro. Lista que falhou mantém o que estava gravado (nunca marca fundos como fora da bolsa por falha).
+- **CVM, informe mensal** de FII (zip anual) e FIAGRO (zip mensal), casado pelo **CNPJ** (a raiz do ISIN tem duplicatas):
+  segmento, gestão, público, patrimônio, cotas, VPA e composição do `Total_Investido` (imóveis / crédito / cotas de
+  fundos). **Tipo**: o grupo com ≥ 60% dá TIJOLO, PAPEL ou FOF; senão HIBRIDO (`classify.composition_subtype`). O
+  segmento autodeclarado da CVM só aparece junto de TIJOLO (é genérico ou errado nos outros).
+- **ETF**: categoria pelo tipo da B3 (RF, FII, cripto) e por palavras do nome (exterior, S&P, NASDAQ… → Internacional).
+- **BDRs** (`GetCompaniesBDR`): tabela `bdrs` por raiz; ticker = raiz + 31–35/39.
+- **Ativos da carteira**: classe certa (FIAGRO, FI-Infra, FIP e FIDC ficam na classe FII; os ETFs de todos os tipos
+  em ETF), setor (`Tijolo · Logística`, `Papel`, `Fundo de fundos`, `Fiagro · Papel`, `ETF · Internacional`, `BDR`…) e
+  nome limpo quando o importado veio com acentos quebrados. **Classe definida à mão pelo usuário é mantida.**
+- Status da fonte `b3_funds` ("Fundos e BDRs da B3") no aviso de falhas da UI.
+
 ---
 
 ## 5. Motor de Regras — v4 (pesos por setor + MM200, sem eliminatório de liquidez)
@@ -444,7 +478,10 @@ Para cada ativo pesquisado:
 - Data-base dos dados (último DFP/ITR usado e data da cotação).
 
 **Tela de Análise (14/10/2026, estilo Investidor10)**, nesta ordem:
-1. Cabeçalho (preço, decisão, notas) e atalhos para as seções.
+1. Cabeçalho (preço, decisão, notas) e atalhos para as seções. Ao lado do ticker, **as outras classes da mesma
+   empresa** (BRAP3 ↔ BRAP4, TAEE11 → TAEE3/TAEE4) como links pequenos (04/12/2026): `GET /api/assets/{ticker}/related`
+   (`app/fundamentals/related.py`) — mesmo CNPJ no FCA da CVM, só tickers com cotação nos últimos 10 dias (o FCA
+   mantém códigos abandonados, como ELET3 ao lado de AXIA3); a checagem no yfinance é feita uma vez por dia.
 2. **Análise por regras** logo no início: Qualidade, Preço fundamentalista, MM200, eliminatórios, Graham e Bazin.
 3. **Painel de indicadores** por tema: valuation, endividamento, eficiência, rentabilidade, crescimento e dividendos,
    tamanho e liquidez. Inclui indicadores só informativos (`app/fundamentals/indicators.py`, nenhuma regra os usa):
@@ -577,3 +614,48 @@ Ações que o usuário acompanha (dentro ou fora da carteira), avisadas **só pe
 - [x] Especificação da análise gráfica (F8, MM200 — 13/10/2026).
 - [x] Liquidez diária fora dos eliminatórios (14/10/2026, regras v4).
 - [ ] Análise gráfica para FIIs, ETFs e BDRs (a estudar).
+
+---
+
+## 10. Próximos passos (levantamento de 04/12/2026)
+
+**Próximo a desenvolver (decidido pelo usuário em 04/12/2026): regras para FIIs, ETFs e BDRs + MM200 para eles.**
+1. [x] **Mapear os FIIs, ETFs e BDRs** (04/12/2026) — feito, ver seção 4.3. O que cada fonte dá para as regras:
+   - **FII** (531) e **FIAGRO** (53): informe mensal da CVM → P/VP (preço ÷ VPA), DY do mês, rentabilidade efetiva e
+     patrimonial, taxa de administração, nº de cotistas, patrimônio, composição (tipo tijolo/papel/FoF/híbrido) e
+     passivos (alavancagem). Informe **trimestral** do FII (ainda não lido): vacância e inadimplência por imóvel,
+     concentração de inquilinos, resultado × rendimento distribuído. FIAGRO: prazos e **créditos vencidos**.
+     Proventos: B3 (12 meses) + livro. Preço, volume e MM200: yfinance (já funciona na lista de observação).
+     Atenção: alguns FIIs de papel em crise dão P/VP de 0,10–0,15 (VPA da CVM possivelmente desatualizado) →
+     precisa de trava de "valor implausível", como nas ações.
+   - **ETF** (138 ações + 80 renda fixa + 2 índice de FII + 27 cripto): B3 dá ticker, CNPJ e nome; categoria
+     estimada pelo tipo e pelo nome (Ações Brasil, Internacional, Renda fixa, Cripto, Índice de FIIs). Patrimônio no
+     cadastro de fundos da CVM; **taxa de administração e índice de referência não vêm estruturados**. Preço, liquidez
+     e MM200 pelo yfinance.
+   - **BDR** (1.145): B3 dá raiz, nome e tipo (DRN não patrocinado, DR3, DRE = BDR de ETF), **sem o ativo-lastro**
+     (ticker no exterior) → fundamentos exigiriam mapear o ticker americano; MM200 do próprio BDR funciona.
+2. **Próximo:** usar o agente `analista-investimentos` (`.claude/agents/`) para propor regras, pesos e faixas por tipo (FII de
+   tijolo/papel/fundo de fundos, ETF, BDR) e como a MM200 entra em cada um; **o usuário aprova antes de implementar**.
+3. Implementar no `stocks.yaml` (ou YAML próprio), na tela de Análise, na carteira e no relatório do Discord.
+
+Diagnóstico de 04/12/2026: jobs agendados e Discord funcionando todo dia útil. Os itens abaixo vêm de uma carteira
+grande e antiga; **os ativos e quantidades de cada caso estão em `_private/carteiras.md`** (local, fora do git).
+
+**Prioridade 1 — números das carteiras**
+- [ ] **Posições abertas sem cotação** (valorizadas pelo custo → patrimônio e TWR distorcidos). Provavelmente trocas de
+      ticker, incorporações, OPAs ou falência que não entraram no livro. Conferir cada uma e lançar
+      `TICKER_CHANGE` / venda / baixa. Avaliar um tipo de **baixa** (ativo extinto sem valor) e se a fonte de eventos da
+      B3 traz incorporações para automatizar.
+- [ ] **Pendência "posição sem cotação"** no painel e no Discord (hoje só aparece em `missing_prices`).
+- [ ] **Frações residuais** (provável leilão de frações não lançado). Conferir com a Movimentação da B3 e lançar
+      `FRACTION_AUCTION`; considerar pendência "fração residual".
+
+**Prioridade 2 — robustez**
+- [ ] Não consultar o yfinance todo dia para ticker sem cotação (erros "possibly delisted" no `daily_report.log`):
+      espaçar as tentativas e mostrar aviso.
+- [ ] Timeouts da B3 nos eventos (em 18/12/2026 atingiram a maioria dos emissores): nova tentativa / timeout maior.
+- [ ] Aviso de depreciação nos testes (`starlette.testclient` com `httpx`).
+
+**Calendário**
+- Fev–mar/2027: temporada de DFP 2026 → conferir o `ingest_cvm` mensal; após 15/05 sem DFP a nota fica inconclusiva.
+- 30/04/2027: revisão das regras (seção 5), com o usuário.

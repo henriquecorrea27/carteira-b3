@@ -15,6 +15,7 @@ export const queryKeys = {
   search: (q: string) => ["assets", "search", q] as const,
   analysis: (t: string) => ["analysis", t] as const,
   priceBars: (t: string) => ["prices", t] as const,
+  related: (t: string) => ["assets", "related", t] as const,
   reportPreview: ["report", "preview"] as const,
   reportDispatches: ["report", "dispatches"] as const,
   watchlist: ["watchlist"] as const,
@@ -54,6 +55,9 @@ export const useAnalysis = (ticker: string | null) =>
     enabled: Boolean(ticker),
     retry: false,
   });
+
+export const useRelatedTickers = (ticker: string) =>
+  useQuery({ queryKey: queryKeys.related(ticker), queryFn: () => api.getRelatedTickers(ticker), staleTime: 60 * 60_000 });
 
 export const usePriceBars = (ticker: string | null) =>
   useQuery({

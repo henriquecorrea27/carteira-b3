@@ -361,6 +361,8 @@ export function buildTransactions(): Transaction[] {
 
 export const SEARCH_UNIVERSE: AssetSearchResult[] = [
   ...HOLDINGS.map((h) => ({ ticker: h.ticker, name: h.name, asset_class: h.asset_class })),
+  { ticker: "PETR3", name: "Petrobras", asset_class: "STOCK" },
+  { ticker: "BBDC3", name: "Bradesco", asset_class: "STOCK" },
   { ticker: "BBDC4", name: "Bradesco", asset_class: "STOCK" },
   { ticker: "ABEV3", name: "Ambev", asset_class: "STOCK" },
   { ticker: "B3SA3", name: "B3", asset_class: "STOCK" },

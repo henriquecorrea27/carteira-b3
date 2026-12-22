@@ -39,8 +39,8 @@ NEGOTIATION = [
     ("10/12/2024", "Compra", "Futuro", "02/01/2025", BROKER_A, "WDOF25", 1, 6077, 60770),
     ("10/12/2024", "Venda", "Futuro", "02/01/2025", BROKER_A, "WDOF25", 1, 6070, 60700),
     ("04/12/2024", "Compra", "Futuro", "18/12/2024", BROKER_A, "WINZ24", 1, 126635, 25327),
-    ("28/08/2024", "Venda", "Mercado Fracionário", "-", BROKER_A, "MGLU3F", 12, 13.25, 159),
-    ("20/03/2024", "Compra", "Mercado Fracionário", "-", BROKER_A, "BBAS3F", 5, 55.7, 278.5),
+    ("21/08/2024", "Venda", "Mercado Fracionário", "-", BROKER_A, "MGLU3F", 12, 12.5, 150),
+    ("13/03/2024", "Compra", "Mercado Fracionário", "-", BROKER_A, "BBAS3F", 5, 54.5, 272.5),
     # Two identical trades on the same day are legitimate and must both be imported
     ("01/06/2023", "Compra", "Mercado Fracionário", "-", BROKER_A, "TAEE4F", 10, 11.2, 112),
     ("01/06/2023", "Compra", "Mercado Fracionário", "-", BROKER_A, "TAEE4F", 10, 11.2, 112),
@@ -105,10 +105,10 @@ MOVEMENT = [
     ("Debito", "30/01/2025", "Fração em Ativos", ITSA, BROKER_A, 0.5, "-", "-"),
     ("Credito", "04/12/2024", "Bonificação em Ativos", ITSA, BROKER_A, 2.5, "-", "-"),
     ("Credito", "30/08/2024", "Dividendo", TAEE, BROKER_A, 20, 0.5, 10),
-    ("Credito", "30/08/2024", "Transferência - Liquidação", MGLU, BROKER_A, 12, 13.25, 159),
+    ("Credito", "23/08/2024", "Transferência - Liquidação", MGLU, BROKER_A, 12, 12.5, 150),
     ("Credito", "28/05/2024", "Grupamento", MGLU, BROKER_A, 12, "-", "-"),
     ("Credito", "17/04/2024", "Desdobro", BBAS, BROKER_A, 5, "-", "-"),
-    ("Credito", "22/03/2024", "Transferência - Liquidação", BBAS, BROKER_A, 5, 55.7, 278.5),
+    ("Credito", "15/03/2024", "Transferência - Liquidação", BBAS, BROKER_A, 5, 54.5, 272.5),
     (
         "Debito",
         "01/03/2024",

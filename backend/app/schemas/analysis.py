@@ -214,6 +214,11 @@ class RulesSummaryOut(BaseModel):
     date: dt.date
 
 
+class RelatedTickerOut(BaseModel):
+    ticker: str
+    share_class: str  # ON | PN | UNIT
+
+
 class PriceBarOut(BaseModel):
     date: dt.date
     open: Number | None

@@ -9,6 +9,7 @@ from app.api.portfolio import get_market_provider
 from app.core.db import get_session, session_for
 from app.core.profiles import Profile, current_profile
 from app.fundamentals import service
+from app.funds.service import sync_funds
 from app.schemas.fundamentals import FundamentalsOut, IndicatorOut, IngestOut
 
 router = APIRouter(prefix="/fundamentals", tags=["fundamentals"])
@@ -21,6 +22,7 @@ def _run_ingest(profile: Profile) -> None:
     try:
         with session_for(profile) as session:
             service.ingest(session)
+            sync_funds(session)
     except Exception:
         log.exception("CVM ingestion failed")
     finally:

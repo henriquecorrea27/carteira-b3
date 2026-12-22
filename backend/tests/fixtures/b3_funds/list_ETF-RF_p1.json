@@ -1,0 +1,31 @@
+{
+ "page": {
+  "pageNumber": 1,
+  "pageSize": 3,
+  "totalRecords": 80,
+  "totalPages": 27
+ },
+ "results": [
+  {
+   "id": 28704,
+   "typeName": null,
+   "acronym": "NTB5",
+   "fundName": "BB ETF IMA-B 5 P2 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
+   "tradingName": "BB ETF IMAB5"
+  },
+  {
+   "id": 10553,
+   "typeName": null,
+   "acronym": "BDAP",
+   "fundName": "BB ETF ÍNDICE DAP5 B3 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
+   "tradingName": "BB ETF DAP5"
+  },
+  {
+   "id": 28722,
+   "typeName": null,
+   "acronym": "TSOU",
+   "fundName": "BB ETF LFT-B B3 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
+   "tradingName": "BB ETF LFTB"
+  }
+ ]
+}

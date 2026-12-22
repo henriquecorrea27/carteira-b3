@@ -1,0 +1,32 @@
+{
+ "idFNET": null,
+ "typeFNET": null,
+ "type": 27,
+ "typeName": "FI-INFRA",
+ "acronym": "BODB",
+ "tradingName": "FIC FI BCNA",
+ "tradingCode": "BODB11",
+ "tradingCodeOthers": null,
+ "cnpj": "41771670000199",
+ "classification": "Financeiro/Fundos/FI-INFRA",
+ "webSite": "www.btgpactual.com",
+ "fundAddress": "PRAIA DE BOTAFOGO 501 - 5 ANDAR (PARTE) - 501 - 5 ANDAR (PARTE) - CEP: 22250040   - RIO DE JANEIRO - RJ",
+ "fundPhoneNumberDDD": "",
+ "fundPhoneNumber": "00000000",
+ "fundPhoneNumberFax": "",
+ "positionManager": "Diretor Responsável",
+ "managerName": "NOME DO DIRETOR",
+ "fundName": "BOCAINA INFRA - FDO INV COTAS FDO INV INFRA RF CP",
+ "quotaCount": "64.877.099",
+ "quotaDateApproved": "27/06/2024",
+ "segment": "",
+ "shareHolder": {
+  "shareHolderName": "BTG PACTUAL SERVIÇOS FINANCEIROS S.A. DTVM",
+  "shareHolderAddress": "PRAIA DE BOTAFOGO 501 - TORRE CORCOVADO - 5 A - CEP: 2225040    - RIO DE JANEIRO - RJ",
+  "shareHolderPhoneNumberDDD": "",
+  "shareHolderPhoneNumber": "0000000000",
+  "shareHolderFaxNumber": "2225040",
+  "shareHolderEmail": "contato@example.com"
+ },
+ "classes": []
+}

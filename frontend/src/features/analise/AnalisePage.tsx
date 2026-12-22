@@ -1,9 +1,10 @@
 import * as React from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Ban, Check, CheckCircle2, CircleDashed, Eye, Ruler, Search } from "lucide-react";
 import { toast } from "sonner";
-import { useAddWatch, useAnalysis, useAssetSearch, usePositions, usePriceBars, useRemoveWatch, useWatchlist } from "@/api/hooks";
+import { useAddWatch, useAnalysis, usePositions, usePriceBars, useRelatedTickers, useRemoveWatch, useWatchlist } from "@/api/hooks";
 import type { AssetAnalysis, Indicator } from "@/api/types";
+import { AssetSearch } from "@/components/AssetSearch";
 import { Legend } from "@/components/charts/common";
 import { PriceChart } from "@/components/charts/PriceChart";
 import { AssetMark, DecisionBadge, Delta, ScoreMeter } from "@/components/domain";
@@ -22,74 +23,6 @@ import { ELIMINATORY_TERMS, INDICATOR_TERMS, TERMS, type Term } from "./glossary
 import { HistorySection } from "./HistorySection";
 import { IndicatorPanel } from "./IndicatorPanel";
 import { STATUS, Tip, formatBig, formatBigBRL } from "./shared";
-
-function TickerSearch({ autoFocus }: { autoFocus?: boolean }) {
-  const navigate = useNavigate();
-  const [q, setQ] = React.useState("");
-  const [open, setOpen] = React.useState(false);
-  const [active, setActive] = React.useState(0);
-  const search = useAssetSearch(q.trim(), open && q.trim().length > 0);
-  const results = q.trim() ? (search.data ?? []) : [];
-
-  const go = (ticker: string) => {
-    navigate(`/analise/${ticker.toUpperCase()}`);
-    setQ("");
-    setOpen(false);
-  };
-
-  return (
-    <div className="relative w-full max-w-xl">
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted" />
-      <input
-        role="combobox"
-        aria-expanded={open && results.length > 0}
-        aria-controls="analysis-search-results"
-        aria-label="Pesquisar ação"
-        autoFocus={autoFocus}
-        value={q}
-        onChange={(e) => {
-          setQ(e.target.value);
-          setOpen(true);
-          setActive(0);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 120)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") setActive((a) => Math.min(a + 1, results.length - 1));
-          else if (e.key === "ArrowUp") setActive((a) => Math.max(a - 1, 0));
-          else if (e.key === "Enter") {
-            const pick = results[active]?.ticker ?? q.trim();
-            if (pick) go(pick);
-          } else if (e.key === "Escape") setOpen(false);
-        }}
-        placeholder="Pesquisar ação da B3, ex.: WEGE3 ou Itaú"
-        className="h-12 w-full rounded-lg border border-line-strong bg-surface pl-11 pr-4 text-lg placeholder:text-muted focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/10"
-      />
-      {open && results.length > 0 && (
-        <ul id="analysis-search-results" role="listbox" className="absolute z-30 mt-1.5 w-full rounded-lg border border-line bg-surface p-1 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)]">
-          {results.map((r, i) => (
-            <li
-              key={r.ticker}
-              role="option"
-              aria-selected={i === active}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                go(r.ticker);
-              }}
-              onMouseEnter={() => setActive(i)}
-              className={cn("flex cursor-default items-center gap-3 rounded-md px-2.5 py-2", i === active && "bg-sunken")}
-            >
-              <AssetMark ticker={r.ticker} assetClass={r.asset_class} className="size-7" />
-              <span className="font-semibold">{r.ticker}</span>
-              <span className="truncate text-ink-2">{r.name}</span>
-              <span className="ml-auto text-sm text-muted">{ASSET_CLASS_SINGULAR[r.asset_class]}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 function formatIndicator(i: Indicator): string {
   if (i.value === null) return "—";
@@ -615,6 +548,29 @@ function SectionNav({ hasHistory }: { hasHistory: boolean }) {
   );
 }
 
+const SHARE_CLASS_LABEL = { ON: "ordinária", PN: "preferencial", UNIT: "unit" } as const;
+
+/** Other share classes of the same company (BRAP3 ↔ BRAP4): small links to their analysis. */
+function RelatedTickers({ ticker }: { ticker: string }) {
+  const related = useRelatedTickers(ticker);
+  if (!related.data?.length) return null;
+  return (
+    <span className="flex flex-wrap items-center gap-1.5" aria-label="Outras classes de ações da empresa">
+      {related.data.map((r) => (
+        <Link
+          key={r.ticker}
+          to={`/analise/${r.ticker}`}
+          title={`Abrir ${r.ticker} (ação ${SHARE_CLASS_LABEL[r.share_class]} da mesma empresa)`}
+          className="inline-flex items-center gap-1 rounded-md border border-line-strong bg-surface px-1.5 py-0.5 text-sm font-semibold hover:border-ink-2/50 hover:bg-surface-2"
+        >
+          {r.ticker}
+          <span className="text-xs font-normal text-muted">{r.share_class}</span>
+        </Link>
+      ))}
+    </span>
+  );
+}
+
 /** Adds or removes the ticker from the watchlist (Discord alert on the price vs. the SMA200). */
 function WatchToggle({ ticker }: { ticker: string }) {
   const list = useWatchlist();
@@ -680,6 +636,7 @@ function AnalysisView({ ticker }: { ticker: string }) {
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <h1 className="text-xl font-semibold tracking-tight">{a.ticker}</h1>
+              <RelatedTickers ticker={a.ticker} />
               <span className="text-ink-2">{a.name}</span>
               {a.sector && <Badge tone="outline">{a.sector}</Badge>}
               {held && <Badge tone="neutral">Na carteira · {formatNumber(held.quantity)} ações</Badge>}
@@ -818,15 +775,15 @@ export function AnalisePage() {
 
   return (
     <>
-      <div className={cn("flex flex-col gap-4", ticker ? "mb-6" : "mb-8 items-start pt-6")}>
-        {!ticker && (
+      {!ticker && (
+        <div className="mb-8 flex flex-col items-start gap-4 pt-6">
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Análise</h1>
             <p className="mt-1 text-ink-2">Indicadores e decisão por regras para qualquer ação, sempre com o porquê.</p>
           </div>
-        )}
-        <TickerSearch key={ticker ?? "home"} autoFocus={!ticker} />
-      </div>
+          <AssetSearch autoFocus />
+        </div>
+      )}
       {ticker ? (
         <AnalysisView ticker={ticker.toUpperCase()} />
       ) : (

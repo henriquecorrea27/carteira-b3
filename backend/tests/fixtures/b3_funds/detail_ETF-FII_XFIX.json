@@ -1,0 +1,32 @@
+{
+ "idFNET": 3822,
+ "typeFNET": "ETF",
+ "type": 3,
+ "typeName": "ETF-FII",
+ "acronym": "XFIX",
+ "tradingName": "TREND IFIX-L",
+ "tradingCode": "XFIX11",
+ "tradingCodeOthers": "XFIX11T",
+ "cnpj": "36046508000178",
+ "classification": null,
+ "webSite": "",
+ "fundAddress": "AV PRES JUSC KUBITSCHEK 1909 - 9º - 11º ANDS, SP, SÃO PAULO, VILA NOVA CONCEIÇÃO - CEP: 4543907",
+ "fundPhoneNumberDDD": "11 ",
+ "fundPhoneNumber": "00000000",
+ "fundPhoneNumberFax": null,
+ "positionManager": "BANCO BNP PARIBAS BRASIL S/A",
+ "managerName": "NOME DO DIRETOR",
+ "fundName": "TREND ETF IFIX-L  CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+ "quotaCount": "2.000.000",
+ "quotaDateApproved": "21/09/2020",
+ "segment": "Bolsa",
+ "shareHolder": {
+  "shareHolderName": "BANCO BNP PARIBAS BRASIL",
+  "shareHolderAddress": "AV PRES JUSCELINO KUBITSCHEK, 510 - 10 AO 14 - CEP: 4543906    - SÃO PAULO - SP",
+  "shareHolderPhoneNumberDDD": "",
+  "shareHolderPhoneNumber": "0000000000",
+  "shareHolderFaxNumber": "4543906",
+  "shareHolderEmail": "contato@example.com"
+ },
+ "classes": null
+}

@@ -1,0 +1,31 @@
+{
+ "page": {
+  "pageNumber": 2,
+  "pageSize": 3,
+  "totalRecords": 531,
+  "totalPages": 177
+ },
+ "results": [
+  {
+   "id": 853,
+   "typeName": null,
+   "acronym": "ATWN",
+   "fundName": "AIRPORT TOWN FUNDO DE INVESTIMENTO IMOBILIARIO - FII",
+   "tradingName": "FII A TOWN"
+  },
+  {
+   "id": 10318,
+   "typeName": null,
+   "acronym": "AJFI",
+   "fundName": "AJ MALLS FUNDO DE INVESTIMENTO IMOBILIÁRIO RESPONSABILIDADE LIMITADA",
+   "tradingName": "FII AJ MALLS"
+  },
+  {
+   "id": 6354,
+   "typeName": null,
+   "acronym": "ALZC",
+   "fundName": "ALIANZA CRÉDITO IMOBILIÁRIO FUNDO DE INVESTIMENTO IMOBILIÁRIO RESPONSABILIDADE LIMITADA",
+   "tradingName": "FII ALIANZAC"
+  }
+ ]
+}

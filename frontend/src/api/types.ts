@@ -176,6 +176,12 @@ export interface Dividend {
   source: Source;
 }
 
+/** Another share class of the same company (BRAP3 ↔ BRAP4) that still trades. */
+export interface RelatedTicker {
+  ticker: string;
+  share_class: "ON" | "PN" | "UNIT";
+}
+
 export interface AssetSearchResult {
   ticker: string;
   name: string;

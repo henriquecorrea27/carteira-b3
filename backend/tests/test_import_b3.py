@@ -45,7 +45,7 @@ def test_commit_rebuilds_the_expected_portfolio(client):
         "BBAS3": "10",
     }
     assert positions["WEGE3"]["avg_price"] == "52.3"
-    assert positions["BBAS3"]["avg_price"] == "27.85"  # 278,50 / 10 after the 1:2 split
+    assert positions["BBAS3"]["avg_price"] == "27.25"  # 272,50 / 10 after the 1:2 split
     assert positions["ITSA4"]["pending_bonus_cost"] is True
     assert positions["ITSA4"]["name"] == "ITAUSA S/A"
     assert positions["TAEE4"]["provents_net"] == "10.00"

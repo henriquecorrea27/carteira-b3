@@ -4,7 +4,8 @@ from app.portfolio.types import AssetClass
 
 _TICKER_RE = re.compile(r"^[A-Z0-9]{4}\d{1,2}$")
 _FRACTIONAL_RE = re.compile(r"^([A-Z0-9]{4}\d{1,2})F$")
-_BDR_SUFFIXES = ("32", "33", "34", "35", "39")
+BDR_SUFFIXES = ("32", "33", "34", "35", "39")
+_BDR_SUFFIXES = BDR_SUFFIXES
 
 
 class InvalidTickerError(ValueError):
